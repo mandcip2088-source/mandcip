@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="M&C Property Investments connects real estate investors with private money lenders. Fast funding for fix & flip, BRRRR, rental, and construction deals." />
+  <title>M&C Property Investments — Private Money Lending for Real Estate Investors</title>
+
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #101826;
+      --muted: #9fb0c2;
+      --text: #eef4ff;
+      --accent: #54d6ff;
+      --accent2: #7cff9a;
+      --danger: #ff6b6b;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 10px 35px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(84,214,255,.15), transparent 55%),
+        radial-gradient(1000px 700px at 85% 60%, rgba(124,255,154,.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    /* ── NAV ── */
+    nav {
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .logo { font-size: 18px; font-weight: 800; letter-spacing: .3px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      font-size: 13px;
+      font-weight: 600;
+      transition: .2s;
+    }
+    .nav-pill:hover { background: rgba(255,255,255,.08); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 60px 0 50px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(84,214,255,.3);
+      background: rgba(84,214,255,.08);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -.5px;
+      max-width: 800px;
+      margin: 0 auto 18px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 30px;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(84,214,255,.95), rgba(124,255,154,.90));
+      color: #001018;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .3px;
+      cursor: pointer;
+      transition: .25s;
+      box-shadow: 0 14px 32px rgba(84,214,255,.18);
+    }
+    .hero-cta:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .hero-cta svg { width: 18px; height: 18px; }
+
+    /* ── STATS BAR ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      padding: 30px 0;
+    }
+    .stat {
+      padding: 22px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(16,24,38,.72);
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    /* ── SECTION ── */
+    .section { padding: 50px 0; }
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 8px;
+      letter-spacing: -.3px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    /* ── SERVICES GRID ── */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .service {
+      padding: 24px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(16,24,38,.72);
+      backdrop-filter: blur(8px);
+      transition: .25s;
+    }
+    .service:hover { border-color: rgba(84,214,255,.25); transform: translateY(-2px); }
+    .service-icon {
+      width: 42px; height: 42px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      background: rgba(84,214,255,.1);
+      margin-bottom: 14px;
+      font-size: 20px;
+    }
+    .service h3 { font-size: 16px; margin-bottom: 8px; }
+    .service p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      counter-reset: step;
+    }
+    .step {
+      padding: 24px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(16,24,38,.72);
+      backdrop-filter: blur(8px);
+      position: relative;
+      counter-increment: step;
+    }
+    .step::before {
+      content: counter(step);
+      display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #001018;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .step h3 { font-size: 15px; margin-bottom: 6px; }
+    .step p { font-size: 13px; color: var(--muted); }
+
+    /* ── WHY CHOOSE US ── */
+    .reasons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .reason {
+      display: flex;
+      gap: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(16,24,38,.72);
+      backdrop-filter: blur(8px);
+    }
+    .reason-check {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px;
+      background: rgba(124,255,154,.12);
+      color: var(--accent2);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    .reason h4 { font-size: 14px; margin-bottom: 4px; }
+    .reason p { font-size: 13px; color: var(--muted); }
+
+    /* ── CONTACT / FORM ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    .contact-info {
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(16,24,38,.72);
+      backdrop-filter: blur(8px);
+    }
+    .contact-info h2 { font-size: 24px; margin-bottom: 12px; }
+    .contact-info p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .contact-method {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      margin-bottom: 10px;
+      font-size: 14px;
+      transition: .2s;
+    }
+    .contact-method:hover { background: rgba(255,255,255,.06); }
+    .contact-method .icon {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 10px;
+      background: rgba(84,214,255,.1);
+      flex-shrink: 0;
+    }
+    .contact-method strong { display: block; font-size: 13px; }
+    .contact-method span { color: var(--muted); font-size: 12px; }
+
+    .form-card {
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(16,24,38,.72);
+      backdrop-filter: blur(8px);
+    }
+    .form-card h3 { font-size: 18px; margin-bottom: 4px; }
+    .form-card .form-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 500px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .form-field { display: flex; flex-direction: column; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(5,10,18,.6);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: .2s;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: rgba(84,214,255,.4);
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: rgba(159,176,194,.55); }
+    .form-field textarea { min-height: 90px; resize: vertical; }
+
+    .form-submit {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-submit {
+      cursor: pointer;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(84,214,255,.95), rgba(124,255,154,.90));
+      color: #001018;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: .2px;
+      transition: .25s;
+      box-shadow: 0 12px 28px rgba(84,214,255,.14);
+    }
+    .btn-submit:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .form-fine { font-size: 11px; color: var(--muted); }
+
+    /* honeypot */
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 50px;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    footer strong { color: var(--text); }
+
+    /* ── SEPARATOR ── */
+    .sep { height: 1px; background: var(--border); margin: 12px 0; }
+
+    /* ── SUCCESS MESSAGE ── */
+    .success-msg {
+      display: none;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: rgba(124,255,154,.08);
+      border: 1px solid rgba(124,255,154,.25);
+      text-align: center;
+    }
+    .success-msg h3 { color: var(--accent2); margin-bottom: 6px; }
+    .success-msg p { font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAV ── -->
+  <div class="wrap">
+    <nav>
+      <div class="logo">M&C <span>Property Investments</span></div>
+      <div class="nav-links">
+        <a class="nav-pill" href="tel:+14802275033">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          480-227-5033
+        </a>
+        <a class="nav-pill" href="mailto:mandcip2088@gmail.com">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+          Email Us
+        </a>
+        <a class="nav-pill" href="#contact">
+          Get Funded &rarr;
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ── HERO ── -->
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-tag">Private Money Lending for Real Estate Investors</div>
+      <h1>Need funding for your next deal? <em>We connect you with the capital.</em></h1>
+      <p>M&C Property Investments helps real estate investors secure private money lending for fix &amp; flips, BRRRR, rentals, and construction projects. Stop losing deals to slow funding.</p>
+      <a class="hero-cta" href="#contact">
+        Get Started Today
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </section>
+  </div>
+
+  <!-- ── STATS BAR ── -->
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat">
+        <strong>Fast Closings</strong>
+        <span>Fund deals in days, not months</span>
+      </div>
+      <div class="stat">
+        <strong>Flexible Terms</strong>
+        <span>Structures tailored to your deal</span>
+      </div>
+      <div class="stat">
+        <strong>All Deal Types</strong>
+        <span>Flips, BRRRR, rentals, new builds</span>
+      </div>
+      <div class="stat">
+        <strong>Investor Focused</strong>
+        <span>Built by investors, for investors</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DEAL TYPES / SERVICES ── -->
+  <div class="wrap">
+    <section class="section">
+      <h2 class="section-title">Funding for Every Strategy</h2>
+      <p class="section-sub">Whether you're flipping your first house or scaling a portfolio, we help you find the right private money for the job.</p>
+
+      <div class="services">
+        <div class="service">
+          <div class="service-icon">&#x1F3E0;</div>
+          <h3>Fix &amp; Flip</h3>
+          <p>Short-term capital for acquisition and rehab. Get in, renovate, and sell for profit with funding that moves as fast as you do.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">&#x1F504;</div>
+          <h3>BRRRR Strategy</h3>
+          <p>Buy, Rehab, Rent, Refinance, Repeat. We help fund the front end so you can build long-term wealth through rental income.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">&#x1F3D7;</div>
+          <h3>New Construction</h3>
+          <p>Ground-up and light construction financing. From lot acquisition through vertical build, get capital for projects banks won't touch.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">&#x1F4BC;</div>
+          <h3>Creative Structures</h3>
+          <p>Gap funding, joint ventures, and bridge capital. We help structure deals that make sense for both the investor and the lender.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── HOW IT WORKS ── -->
+  <div class="wrap">
+    <section class="section">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">From first contact to funded deal, our process is simple and transparent.</p>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Reach Out</h3>
+          <p>Call, text, email, or fill out the form below with your deal details. Tell us what you need.</p>
+        </div>
+        <div class="step">
+          <h3>Deal Review</h3>
+          <p>We review your numbers -- purchase price, ARV, rehab budget, and timeline. If it pencils, we move fast.</p>
+        </div>
+        <div class="step">
+          <h3>Get Matched</h3>
+          <p>We connect you with the right private money source for your specific deal type and funding needs.</p>
+        </div>
+        <div class="step">
+          <h3>Close &amp; Fund</h3>
+          <p>Close on your deal with confidence. We work to get you to the closing table as quickly as possible.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── WHY CHOOSE US ── -->
+  <div class="wrap">
+    <section class="section">
+      <h2 class="section-title">Why Investors Work with Us</h2>
+      <p class="section-sub">We understand the urgency of real estate investing because we're investors too.</p>
+
+      <div class="reasons">
+        <div class="reason">
+          <div class="reason-check">&#10003;</div>
+          <div>
+            <h4>Same-Day Response</h4>
+            <p>Submit your deal and hear back the same or next business day. No waiting weeks for an answer.</p>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-check">&#10003;</div>
+          <div>
+            <h4>No Upfront Fees</h4>
+            <p>No application fees, no junk charges. We only succeed when your deal gets funded.</p>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-check">&#10003;</div>
+          <div>
+            <h4>Experience-Based Guidance</h4>
+            <p>We've been in the trenches. Get honest feedback on your numbers and deal structure before you commit.</p>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-check">&#10003;</div>
+          <div>
+            <h4>All Experience Levels</h4>
+            <p>First-time flipper or seasoned investor with 50+ deals -- we work with investors at every level.</p>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-check">&#10003;</div>
+          <div>
+            <h4>Nationwide Reach</h4>
+            <p>We work with a network of private lenders across the country to find the best fit for your deal.</p>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-check">&#10003;</div>
+          <div>
+            <h4>Relationship First</h4>
+            <p>We're not a one-and-done shop. Build a funding relationship that grows as your portfolio grows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── CONTACT SECTION ── -->
+  <div class="wrap">
+    <section class="section" id="contact">
+      <h2 class="section-title">Ready to Fund Your Next Deal?</h2>
+      <p class="section-sub">Get in touch today. The sooner we hear from you, the sooner we can help you close.</p>
+
+      <div class="contact-grid">
+        <!-- Left: Contact info -->
+        <div class="contact-info">
+          <h2>Let's Talk</h2>
+          <p>Have a deal under contract or just exploring your options? Reach out -- we're here to help.</p>
+
+          <a class="contact-method" href="tel:+14802275033">
+            <div class="icon">
+              <svg width="18" height="18" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <strong>480-227-5033</strong>
+              <span>Call or text anytime</span>
+            </div>
+          </a>
+
+          <a class="contact-method" href="mailto:mandcip2088@gmail.com">
+            <div class="icon">
+              <svg width="18" height="18" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+            </div>
+            <div>
+              <strong>mandcip2088@gmail.com</strong>
+              <span>Email your deal details</span>
+            </div>
+          </a>
+
+          <div class="sep"></div>
+
+          <p style="font-size: 13px; color: var(--muted);">
+            <strong style="color: var(--text);">Quick text option:</strong> Text us your deal summary -- Address, Purchase Price, ARV, Rehab Budget, and Timeline. We'll get back to you fast.
+          </p>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="form-card">
+          <h3>Submit Your Deal</h3>
+          <p class="form-sub">Fill out the form and we'll review your deal details.</p>
+
+          <div class="success-msg" id="successMsg">
+            <h3>Deal Submitted</h3>
+            <p>Your information has been received. We'll be in touch within one business day.</p>
+          </div>
+
+          <form name="investor-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contactForm">
+            <input type="hidden" name="form-name" value="investor-contact" />
+            <div class="hp">
+              <label>Don't fill this out: <input name="bot-field" /></label>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="fullName">Full Name</label>
+                <input id="fullName" name="fullName" placeholder="First and Last" required />
+              </div>
+
+              <div class="form-field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" placeholder="(###) ###-####" required />
+              </div>
+
+              <div class="form-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@email.com" required />
+              </div>
+
+              <div class="form-field">
+                <label for="dealType">Deal Type</label>
+                <select id="dealType" name="dealType" required>
+                  <option value="" selected disabled>Select one</option>
+                  <option>Fix & Flip</option>
+                  <option>BRRRR / Rental</option>
+                  <option>New Construction</option>
+                  <option>Bridge / Gap Funding</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="fundingNeeded">Funding Needed ($)</label>
+                <input id="fundingNeeded" name="fundingNeeded" inputmode="decimal" placeholder="e.g. 200000" />
+              </div>
+
+              <div class="form-field">
+                <label for="propertyLocation">Property Location</label>
+                <input id="propertyLocation" name="propertyLocation" placeholder="City, State" />
+              </div>
+
+              <div class="form-field">
+                <label for="experienceLevel">Experience Level</label>
+                <select id="experienceLevel" name="experienceLevel">
+                  <option value="" selected disabled>Select one</option>
+                  <option>First-Time Investor</option>
+                  <option>1–5 Deals</option>
+                  <option>6–20 Deals</option>
+                  <option>20+ Deals</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="creditScore">Credit Score</label>
+                <select id="creditScore" name="creditScore">
+                  <option value="" selected disabled>Select range</option>
+                  <option>Below 580</option>
+                  <option>580–619</option>
+                  <option>620–679</option>
+                  <option>680–719</option>
+                  <option>720–779</option>
+                  <option>780+</option>
+                </select>
+              </div>
+
+              <div class="form-field full">
+                <label for="dealSummary">Tell Us About Your Deal</label>
+                <textarea id="dealSummary" name="dealSummary" placeholder="Property address, purchase price, ARV, rehab budget, timeline, experience level -- the more detail the better."></textarea>
+              </div>
+            </div>
+
+            <div class="form-submit">
+              <button class="btn-submit" type="submit">Submit for Review &rarr;</button>
+              <span class="form-fine">No fees. No obligation. Same-day response.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <div class="wrap">
+    <footer>
+      <p><strong>M&C Property Investments</strong></p>
+      <p style="margin-top:6px;">This site is for informational purposes only and is not an offer to sell securities or a commitment to lend. All funding is subject to deal review and lender approval.</p>
+      <p style="margin-top:8px;">&copy; <span id="year"></span> M&C Property Investments. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Handle form submission with success message
+    const form = document.getElementById("contactForm");
+    const successMsg = document.getElementById("successMsg");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData).toString()
+      })
+      .then(function() {
+        form.style.display = "none";
+        successMsg.style.display = "block";
+      })
+      .catch(function() {
+        alert("There was an error submitting your deal. Please call or text us directly at 480-227-5033.");
+      });
+    });
+  </script>
+
+</body>
+</html>
